@@ -25,10 +25,10 @@ STOP_TIMEOUT = 3.0
 POLL_INTERVAL = 0.1
 
 
-def check_ports():
+def check_ports(simulators=SIMULATORS):
     """Check availability without taking over or stopping existing servers."""
     available = True
-    for _name, _filename, port in SIMULATORS:
+    for _name, _filename, port in simulators:
         try:
             with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
                 if os.name == "nt":
@@ -56,9 +56,9 @@ def report_exits(processes, reported):
             reported.add(name)
 
 
-def wait_for_listeners(processes, reported, should_stop):
+def wait_for_listeners(processes, reported, should_stop, simulators=SIMULATORS):
     """Share one five-second deadline across all three connection checks."""
-    pending = {name: port for name, _filename, port in SIMULATORS}
+    pending = {name: port for name, _filename, port in simulators}
     deadline = time.monotonic() + START_TIMEOUT
     while pending and not should_stop():
         report_exits(processes, reported)
@@ -133,7 +133,35 @@ def stop_processes(processes):
     print("시뮬레이터 종료 완료.", flush=True)
 
 
-def main():
+def select_simulators(args):
+    """옵션이 없으면 전체, --only가 있으면 지정한 장비를 한 번씩 선택."""
+    if not args:
+        return SIMULATORS
+    if len(args) != 2 or args[0] != "--only":
+        raise ValueError("인자를 확인하세요.")
+    names = args[1].split(",")
+    allowed = {name for name, _filename, _port in SIMULATORS}
+    if not names or any(name not in allowed for name in names):
+        raise ValueError("장비 이름은 chiller, cleaner, robot 중에서 고르세요.")
+    return tuple(item for item in SIMULATORS if item[0] in names)
+
+
+def print_usage(file=None):
+    print("사용법: python run_all.py [--only chiller,cleaner,robot]",
+          file=sys.stderr if file is None else file)
+
+
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else argv
+    if args in (["-h"], ["--help"]):
+        print_usage(sys.stdout)
+        return 0
+    try:
+        simulators = select_simulators(args)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        print_usage()
+        return 1
     processes = {}
     reported = set()
     stop_requested = False
@@ -155,11 +183,11 @@ def main():
         for signum in handled_signals:
             previous_handlers[signum] = signal.signal(signum, request_stop)
 
-        if not check_ports():
+        if not check_ports(simulators):
             return 1
         missing = [
             ROOT / "sims" / filename
-            for _name, filename, _port in SIMULATORS
+            for _name, filename, _port in simulators
             if not (ROOT / "sims" / filename).is_file()
         ]
         if missing:
@@ -176,7 +204,7 @@ def main():
         else:
             options["start_new_session"] = True
 
-        for name, filename, _port in SIMULATORS:
+        for name, filename, _port in simulators:
             if should_stop():
                 break
             processes[name] = subprocess.Popen(
@@ -185,7 +213,7 @@ def main():
             )
 
         if not should_stop():
-            wait_for_listeners(processes, reported, should_stop)
+            wait_for_listeners(processes, reported, should_stop, simulators)
         while not should_stop():
             report_exits(processes, reported)
             if all(process.poll() is not None for process in processes.values()):

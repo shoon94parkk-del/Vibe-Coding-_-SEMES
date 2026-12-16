@@ -1,0 +1,208 @@
+{
+  "date_kst": "2026-12-16",
+  "source_base_commit": "59bb636317dc2ca138c79fc442aa7cd0faf2918d",
+  "environment": {
+    "os": "Linux",
+    "python": "3.12.16",
+    "pytest": "9.2.0",
+    "streamlit": "1.68.0",
+    "pandas": "3.1.2"
+  },
+  "pytest": {
+    "command": "python -m pytest tests 00_baseline/task_B exercises/03 -q",
+    "passed": 206,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "reported_seconds": 5.3,
+    "counts_by_module": {
+      "tests.test_chiller": 39,
+      "tests.test_cleaner": 15,
+      "tests.test_cleaner_frames": 15,
+      "tests.test_collector": 10,
+      "tests.test_connection": 13,
+      "tests.test_dashboard": 8,
+      "tests.test_exercise_tools": 19,
+      "tests.test_robot": 29,
+      "tests.test_robot_legacy": 7,
+      "tests.test_set_mode": 8,
+      "tests.test_status_check": 8,
+      "tests.test_status_exporter": 19,
+      "00_baseline.task_B.test_task_b": 8,
+      "00_baseline.task_B.test_task_b_streak": 2,
+      "exercises.03.test_broken_parse": 6
+    }
+  },
+  "live_simulator_integration": {
+    "echo": "two clients; three timestamped replies each; server kept accepting",
+    "launcher_selected_shutdown_seconds": 0.035,
+    "device_modes": {
+      "chiller": {
+        "modes": 5,
+        "delay_seconds": 1.002,
+        "recovered": true
+      },
+      "cleaner": {
+        "modes": 5,
+        "delay_seconds": 1.001,
+        "recovered": true
+      },
+      "robot": {
+        "modes": 5,
+        "delay_seconds": 1.001,
+        "recovered": true
+      }
+    },
+    "driver_cli": "all three module entry points printed five status dictionaries",
+    "tools": "watch alarm/drop/recovery and robot four-step route/alarm stop",
+    "delay_isolation": {
+      "seconds": 3.3,
+      "rows_added": {
+        "CHILLER-01": 3,
+        "CLEANER-01": 3
+      }
+    },
+    "collector_shutdown_seconds": 0.164,
+    "latest_states": {
+      "CHILLER-01": "RUN",
+      "CLEANER-01": "RUN",
+      "ROBOT-01": "IDLE"
+    },
+    "alarm_events": 2,
+    "collector": "WAL rows, isolated drop/delay, recovery, two ALARM transitions, stale/resume",
+    "launcher_shutdown_seconds": 0.032,
+    "ports_released": true,
+    "completed_at": "2026-12-16T15:37:27.496598+09:00",
+    "status": "passed"
+  },
+  "final_changed_behavior_integration": {
+    "robot_route": "four stations completed after deadline change",
+    "motion_deadline_seconds": 0.201,
+    "actual_database_apptest": "three cards, OFFLINE, alarm table and selected equipment charts",
+    "collector_shutdown_during_delay_seconds": 0.116,
+    "ports_released": true,
+    "status": "passed",
+    "completed_at": "2026-12-16T15:40:23.866993+09:00"
+  },
+  "mutation_exercise": {
+    "exercise": "7-3",
+    "mutation": "ERR classified as ProtocolError instead of DeviceError",
+    "caught_by": "tests/test_chiller.py::test_err_is_a_device_error",
+    "mutant_exit_code": 1,
+    "restored_exit_code": 0,
+    "production_source_unchanged": true,
+    "scope": "temporary copy, no human pair activity claimed"
+  },
+  "protected_originals": [
+    {
+      "path": "semes-fab/drivers/base.py",
+      "git_blob_sha1": "02e8e7231b4a675d165b6e4b6e017815039ae2c0"
+    },
+    {
+      "path": "semes-fab/specs/STATUS_FORMAT.md",
+      "git_blob_sha1": "bbfd01c35003d1895b7e8485339228ab9737ef78"
+    },
+    {
+      "path": "semes-fab/specs/DB_SCHEMA.md",
+      "git_blob_sha1": "cb0933cfd8656e8d2879fbd7277af550c3489e1e"
+    },
+    {
+      "path": "semes-fab/00_baseline/task_B/test_task_b.py",
+      "git_blob_sha1": "40d3ef6f2c7b1087cbc9de187c9ae61cc047dae5"
+    },
+    {
+      "path": "semes-fab/drivers/robot_legacy.py",
+      "git_blob_sha1": "cdfb4947ccca446995b1e4ce24d3461bb1b91a69"
+    },
+    {
+      "path": "semes-fab/exercises/03/test_broken_parse.py",
+      "git_blob_sha1": "9ad274d086065ea6f8cadae02273db7c99743bce"
+    },
+    {
+      "path": "semes-fab/sims/_common.py",
+      "git_blob_sha1": "11cd51094b3d1dd37c75958fff7c79c9c71cd4ac"
+    },
+    {
+      "path": "semes-fab/sims/modes/chiller.txt",
+      "git_blob_sha1": "31dcc35bf57a9873077570a3776515be93e129d9"
+    },
+    {
+      "path": "semes-fab/sims/modes/cleaner.txt",
+      "git_blob_sha1": "31dcc35bf57a9873077570a3776515be93e129d9"
+    },
+    {
+      "path": "semes-fab/sims/modes/robot.txt",
+      "git_blob_sha1": "31dcc35bf57a9873077570a3776515be93e129d9"
+    },
+    {
+      "path": "semes-fab/sims/sim_chiller.py",
+      "git_blob_sha1": "def429a1447336c8b73208535467ae9eec4db94d"
+    },
+    {
+      "path": "semes-fab/sims/sim_cleaner.py",
+      "git_blob_sha1": "93aba4967c3641a73f51e641b250ab63c8efc8d6"
+    },
+    {
+      "path": "semes-fab/sims/sim_robot.py",
+      "git_blob_sha1": "8ef3996cb8f1bcc3d47868f55264bcf75c478fb6"
+    },
+    {
+      "path": "semes-fab/specs/A_chiller.md",
+      "git_blob_sha1": "c5c0348d42f10d5b5d95f769dbd05178087852b6"
+    },
+    {
+      "path": "semes-fab/specs/B_cleaner.md",
+      "git_blob_sha1": "fecae8f2ed1d2d4907c0d7e48ea841bf10b8bf5b"
+    },
+    {
+      "path": "semes-fab/specs/C_robot.md",
+      "git_blob_sha1": "c81faf263d099970d5a8b6a415dce7a46eeda5b9"
+    },
+    {
+      "path": "semes-fab/specs/TOOL_run_all.md",
+      "git_blob_sha1": "dc051e9aa6921437026cd7acaa19b966d03d3dd9"
+    },
+    {
+      "path": "semes-fab/specs/TOOL_set_mode.md",
+      "git_blob_sha1": "ac70dc7cab93a1d9bf881c9b9fdaff140e68f7e6"
+    },
+    {
+      "path": "semes-fab/tests/test_cleaner_frames.py",
+      "git_blob_sha1": "e4b3852a5689991272471c2a301440f2e3f13808"
+    },
+    {
+      "path": "semes-fab/tests/test_set_mode.py",
+      "git_blob_sha1": "4fb9e794ae3b649e43814133bbc8a7bdcbdf2f28"
+    },
+    {
+      "path": "semes-fab/tests/test_status_check.py",
+      "git_blob_sha1": "ceb0acd340c8f4d72cf8683e137158cac71c1d0f"
+    }
+  ],
+  "scope_limits": [
+    "Educational TCP simulators only; no physical equipment",
+    "Streamlit AppTest, not native Windows browser automation",
+    "Human peer review, presentation, instructor solution comparison and PC cleanup remain manual",
+    "Real exporter server contract unavailable; mock educational contract tested",
+    "PDF page 120 optional ideas are not implemented"
+  ],
+  "merged_upstream_commit": "12a95627096d6b7cca053df785cdd8a9b8530079",
+  "merged_upstream_paths": [
+    "semes-fab/drivers/chiller.py"
+  ],
+  "merged_upstream_regressions": {
+    "new_tests": 26,
+    "before_failed": 23,
+    "before_passed": 3,
+    "after_all_passed": true,
+    "existing_expectations_unchanged": true
+  },
+  "merged_upstream_live_verification": {
+    "all_three_normal": true,
+    "chiller_delay_seconds": 1.018,
+    "chiller_five_modes_id_reset_recovery": true,
+    "ports_released": true,
+    "status": "passed",
+    "completed_at": "2026-12-16T15:45:02.534471+09:00"
+  }
+}
