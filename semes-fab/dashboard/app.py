@@ -111,6 +111,9 @@ def main():
     )
     from dashboard.control_view import get_controller, render_checks, render_exit_button, render_lab_controls, render_quick_controls
     db_path = str(Path(os.environ.get("SEMES_DB_PATH", ROOT / "fab.db")).expanduser().resolve())
+    if os.environ.get("CODESPACES") == "true":
+        st.sidebar.link_button("클라우드 중지 화면 열기", "https://github.com/codespaces")
+        st.sidebar.caption("실습을 마치면 위 화면에서 ⋯ → Stop codespace를 선택하세요.")
     render_exit_button(str(ROOT), db_path)
     if view == "진단 퀴즈":
         from dashboard.quiz import render_quiz

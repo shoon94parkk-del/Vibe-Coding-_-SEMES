@@ -1,0 +1,31 @@
+{
+  "name": "SEMES Dashboard",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "remoteUser": "vscode",
+  "init": true,
+  "containerEnv": {
+    "TZ": "Asia/Seoul"
+  },
+  "postCreateCommand": [
+    "python", "-m", "pip", "install", "-r",
+    "${containerWorkspaceFolder}/semes-fab/requirements.txt"
+  ],
+  "postStartCommand": [
+    "python", "${containerWorkspaceFolder}/.devcontainer/start_dashboard.py"
+  ],
+  "postAttachCommand": [
+    "python", "${containerWorkspaceFolder}/.devcontainer/start_dashboard.py"
+  ],
+  "waitFor": "postCreateCommand",
+  "forwardPorts": [8501],
+  "portsAttributes": {
+    "8501": {
+      "label": "SEMES Dashboard",
+      "onAutoForward": "openBrowser",
+      "protocol": "http"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  }
+}

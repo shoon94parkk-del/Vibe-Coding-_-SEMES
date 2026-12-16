@@ -4,6 +4,9 @@
 
 ## 1. 처음 한 번 실행
 
+PC에 설치하지 않으려면 [GitHub Codespaces 실행 안내](CLOUD_GUIDE.md)를 따른다.
+클라우드에서는 설치와 대시보드 실행이 자동으로 진행된다. 아래 명령은 PC에서 실행할 때만 사용한다.
+
 Anaconda Prompt에서 프로젝트의 semes-fab 폴더로 이동한다.
 
 ~~~bat
@@ -68,6 +71,9 @@ Python과 패키지가 준비된 Windows 환경에서는 **start_dashboard.bat**
 기능 검사 중에 종료하면 검사와 모드 복원이 끝날 때까지 기다릴 수 있다.
 **브라우저 탭만 닫으면 대시보드 프로그램은 계속 실행된다.**
 
+Codespaces에서는 **전체 종료 → 왼쪽 클라우드 중지 화면 열기 → 해당 Codespace의 ⋯ → Stop codespace**
+순서로 마친다. **대시보드 종료**만 누르면 클라우드 컴퓨터는 계속 실행된다.
+
 ## 6. 막혔을 때
 
 | 상황 | 확인할 것 |
@@ -97,3 +103,6 @@ Python과 패키지가 준비된 Windows 환경에서는 **start_dashboard.bat**
 실행 환경은 Linux / Python 3.12.16 / Streamlit 1.68.0이다.
 실제 장비 검증은 교육용 TCP 시뮬레이터를 뜻하며, 사용자 PC의 Windows 배치 더블클릭과
 브라우저 직접 조작은 별도 확인 항목이다. 상세 결과: [dashboard_validation.json](../results/dashboard_validation.json).
+
+이후 Codespaces 자동 실행을 추가하고 클라우드 환경 표시를 활성화해 같은 전체 검사를 다시 실행했으며,
+**291 passed in 18.58s**를 확인했다. [클라우드 실행 검증](../results/codespaces_validation.json).

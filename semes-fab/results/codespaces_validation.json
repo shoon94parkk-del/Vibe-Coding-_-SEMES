@@ -1,0 +1,28 @@
+{
+  "validation_environment": "Local Linux; no actual GitHub Codespace was provisioned for this verification",
+  "python": "3.12.16",
+  "config_json_valid": true,
+  "forwarded_ports": [
+    8501
+  ],
+  "work_directory_contains_spaces": true,
+  "startup_seconds": 1.619,
+  "real_streamlit_health": "ok",
+  "repeat_start_reused_same_process": true,
+  "owned_server_stopped": true,
+  "port_8501_released": true,
+  "full_checks": {
+    "returncode": 0,
+    "output": "........................................................................ [ 24%]\n........................................................................ [ 49%]\n........................................................................ [ 74%]\n........................................................................ [ 98%]\n...                                                                      [100%]\n291 passed in 18.58s\n",
+    "timed_out": false
+  },
+  "mode_files_preserved": true,
+  "tested_python_matches_source": true,
+  "command": "python -m pytest tests 00_baseline/task_B exercises/03 -q",
+  "cloud_environment_flags": {
+    "CODESPACES": "true",
+    "TZ": "Asia/Seoul"
+  },
+  "actual_codespace_created": false,
+  "note": "실제 Codespace 생성과 외부 포트 전달은 이 로컬 검증에 포함하지 않았습니다."
+}
