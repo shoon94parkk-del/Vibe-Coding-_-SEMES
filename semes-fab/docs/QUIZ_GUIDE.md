@@ -9,12 +9,15 @@ Anaconda Prompt에서 프로젝트의 semes-fab 폴더로 이동해 실행한다
 
 ~~~bat
 python -m pip install -r requirements.txt
-python -m streamlit run dashboard/quiz_app.py
+python start_dashboard.py
 ~~~
 
-표시되는 로컬 주소를 브라우저에서 연다. 퀴즈는 가상 기록을 자체 제공하므로 시뮬레이터나 수집기를 먼저 실행할 필요가 없다.
+표시되는 로컬 주소를 브라우저에서 열고 왼쪽 **화면 → 진단 퀴즈**를 선택한다.
+퀴즈는 가상 기록을 자체 제공하므로 실습 시작 버튼을 누르기 전에도 바로 풀 수 있다.
 
-기존 대시보드를 사용 중이면 왼쪽 **화면 → 진단 퀴즈**로 바꿔도 같은 문제를 풀 수 있다.
+실제 시뮬레이터의 시작·종료·장애 설정은 같은 대시보드의 **실습 제어**에서 한다.
+전체 버튼 안내는 [DASHBOARD_GUIDE.md](DASHBOARD_GUIDE.md)에 있다.
+이전에 사용하던 python -m streamlit run dashboard/quiz_app.py 명령도 사용할 수 있다.
 
 ## 2. 문제 푸는 순서
 
@@ -69,14 +72,16 @@ python -m streamlit run dashboard/quiz_app.py
 | [tests/test_quiz_scenarios.py](../tests/test_quiz_scenarios.py) | 자료·판정의 일관성 확인 |
 | [tests/test_quiz_ui.py](../tests/test_quiz_ui.py) | 실제 화면의 선택·힌트·채점·초기화 확인 |
 
+화면에서 **전체 종료 → 검사·로그 → 전체 기능 검사**를 누르면 전체 검사를 실행할 수 있다.
+개별 검사를 직접 실행하고 싶다면 프로젝트 폴더에서 다음 명령을 사용한다.
+
 ~~~bat
 python -m pytest tests/test_quiz_scenarios.py tests/test_quiz_ui.py -q
-python -m pytest tests 00_baseline/task_B exercises/03 -q
 ~~~
 
 ## 6. 검증 결과
 
-2026-12-16 한국 시간 기준, 기존 실습과 새 퀴즈를 함께 실행한 결과는 **230 passed in 10.20s**다.
+퀴즈 최초 추가 시점인 2026-12-16 한국 시간 기준, 기존 실습과 새 퀴즈를 함께 실행한 결과는 **230 passed in 10.20s**였다.
 새 퀴즈 검사는 자료·판정 14개와 Streamlit AppTest 화면 조작 10개, 총 24개다.
 
 - 처음에는 답이 선택되지 않고 해설이 숨겨진다.

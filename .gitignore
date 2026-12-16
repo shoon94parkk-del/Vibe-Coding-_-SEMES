@@ -8,4 +8,5 @@ venv/
 *.db-shm
 .streamlit/secrets.toml
 *.log
+.runtime/
 .DS_Store

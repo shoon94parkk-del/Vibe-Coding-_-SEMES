@@ -1,4 +1,4 @@
-"""Read-only monitoring: streamlit run dashboard/app.py"""
+"""Local lab controls, read-only monitoring, and diagnosis quizzes."""
 
 from datetime import datetime
 import html
@@ -71,7 +71,7 @@ def live_view(selected, db_path):
     try:
         snapshot = get_store(db_path).snapshot(selected, now=observed)
     except (FileNotFoundError, OSError, sqlite3.Error) as exc:
-        st.warning("수집 데이터를 읽을 수 없습니다. 수집기를 실행한 뒤 잠시 기다려 주세요.")
+        st.warning("수집 데이터를 읽을 수 없습니다. 위의 ‘실습 시작’을 누른 뒤 잠시 기다려 주세요.")
         st.caption(f"DB: {db_path} · {exc}")
         if selected:
             for column, equipment in zip(st.columns(len(selected)), selected):
@@ -106,16 +106,28 @@ def live_view(selected, db_path):
 
 def main():
     st.set_page_config(page_title="SEMES 가상 장비 모니터", page_icon="🏭", layout="wide")
-    view = st.sidebar.radio("화면", ("실시간 모니터", "진단 퀴즈"), key="monitor_view")
+    view = st.sidebar.radio(
+        "화면", ("실시간 모니터", "실습 제어", "진단 퀴즈", "검사·로그"), key="monitor_view",
+    )
+    from dashboard.control_view import get_controller, render_checks, render_exit_button, render_lab_controls, render_quick_controls
+    db_path = str(Path(os.environ.get("SEMES_DB_PATH", ROOT / "fab.db")).expanduser().resolve())
+    render_exit_button(str(ROOT), db_path)
     if view == "진단 퀴즈":
         from dashboard.quiz import render_quiz
         render_quiz()
         return
+    controller = get_controller(str(ROOT), db_path)
+    if view == "실습 제어":
+        render_lab_controls(controller)
+        return
+    if view == "검사·로그":
+        render_checks(controller)
+        return
     st.title("SEMES 가상 장비 모니터")
     st.caption("장비 상태와 측정 추이 · 교육용 가상 데이터")
+    render_quick_controls(controller)
     selected = st.sidebar.multiselect("표시할 장비", EQUIPMENT, default=list(EQUIPMENT), key="equipment_filter")
     st.sidebar.caption("선택한 장비의 카드·차트·알람·CSV를 함께 표시합니다.")
-    db_path = str(Path(os.environ.get("SEMES_DB_PATH", ROOT / "fab.db")).expanduser().resolve())
     live_view(tuple(selected), db_path)
 
 

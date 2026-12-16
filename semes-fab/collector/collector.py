@@ -274,7 +274,10 @@ def main(argv=None):
     collector = Collector(db_path=args.db)
     previous = {}
     try:
-        for signum in (signal.SIGINT, signal.SIGTERM):
+        handled_signals = [signal.SIGINT, signal.SIGTERM]
+        if os.name == "nt":
+            handled_signals.append(signal.SIGBREAK)
+        for signum in handled_signals:
             previous[signum] = signal.signal(signum, collector.stop)
         collector.run(duration=args.duration)
         return 0

@@ -1,0 +1,25 @@
+{
+  "start_seconds": 0.324,
+  "one_click_start_and_idempotence": true,
+  "mode_changes_and_recovery": true,
+  "pause_resume_and_test_guard": true,
+  "stop_seconds": 0.171,
+  "unrelated_listener_preserved": true,
+  "full_test_suite": {
+    "passed": 270,
+    "seconds": 13.9,
+    "returncode": 0,
+    "mode_bytes_preserved": true
+  },
+  "real_streamlit_server_and_shutdown_action": true,
+  "all_ports_released": true,
+  "status": "passed",
+  "completed_at": "2026-12-16T16:10:53.855116+09:00",
+  "source_base_commit": "6993622b169ef7b52998b264b3139fe92a9cbe21",
+  "tested_python_files": 61,
+  "protected_original_files": 21,
+  "ui_tests": "Streamlit AppTest, fake process controls; real local backend and Streamlit server checked separately",
+  "environment": "Linux, Python 3.12.16, Streamlit 1.68.0",
+  "not_verified": "Native Windows double-click and native browser clicks",
+  "validation_recorded_at_kst": "2026-12-16T16:11:30.681563+09:00"
+}
