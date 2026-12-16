@@ -1,0 +1,56 @@
+{
+  "validated_at_kst": "2026-12-16T15:57:44.293235+09:00",
+  "source_base_commit": "64ea30c6231ba14e2b3e901946f9e867e3626daa",
+  "quiz_cases": 6,
+  "environment": {
+    "os": "Linux",
+    "python": "3.12.16",
+    "pytest": "9.2.0",
+    "streamlit": "1.68.0",
+    "pandas": "3.1.2"
+  },
+  "command": "python -m pytest tests 00_baseline/task_B exercises/03 -q",
+  "result": {
+    "passed": 230,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "reported_seconds": 10.2
+  },
+  "new_quiz_tests": {
+    "scenario_and_grading": 14,
+    "streamlit_apptest": 10
+  },
+  "counts_by_module": {
+    "tests.test_chiller": 39,
+    "tests.test_cleaner": 15,
+    "tests.test_cleaner_frames": 15,
+    "tests.test_collector": 10,
+    "tests.test_connection": 13,
+    "tests.test_dashboard": 8,
+    "tests.test_exercise_tools": 19,
+    "tests.test_quiz_scenarios": 14,
+    "tests.test_quiz_ui": 10,
+    "tests.test_robot": 29,
+    "tests.test_robot_legacy": 7,
+    "tests.test_set_mode": 8,
+    "tests.test_status_check": 8,
+    "tests.test_status_exporter": 19,
+    "00_baseline.task_B.test_task_b": 8,
+    "00_baseline.task_B.test_task_b_streak": 2,
+    "exercises.03.test_broken_parse": 6
+  },
+  "checks": [
+    "Six self-contained fictional cases render with no selected answer and no solution exposed",
+    "Wrong answers keep full solutions hidden; hints are revealed in two steps",
+    "Correct answers reveal explanation and next checks",
+    "Repeat submissions do not double count progress",
+    "Opening a solution before answering does not earn independent-answer credit",
+    "Navigation preserves completed progress and submitted choice; reset clears learning state",
+    "Quiz mode opens no live database; monitor mode still opens its configured database",
+    "Quiz tests block equipment connections and preserve all mode files",
+    "Shared-status and timing evidence verified, including stale readings, C101 coolant alarm and split TCP response"
+  ],
+  "protected_original_files_verified": 21,
+  "scope": "Fictional data and Streamlit AppTest; native Windows browser clicks were not performed"
+}

@@ -106,6 +106,11 @@ def live_view(selected, db_path):
 
 def main():
     st.set_page_config(page_title="SEMES 가상 장비 모니터", page_icon="🏭", layout="wide")
+    view = st.sidebar.radio("화면", ("실시간 모니터", "진단 퀴즈"), key="monitor_view")
+    if view == "진단 퀴즈":
+        from dashboard.quiz import render_quiz
+        render_quiz()
+        return
     st.title("SEMES 가상 장비 모니터")
     st.caption("장비 상태와 측정 추이 · 교육용 가상 데이터")
     selected = st.sidebar.multiselect("표시할 장비", EQUIPMENT, default=list(EQUIPMENT), key="equipment_filter")
